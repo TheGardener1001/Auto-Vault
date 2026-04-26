@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -51,6 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 40),
               TextField(
                 controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   labelText: 'Email',
@@ -115,7 +117,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: const Text('Forgot Password?',
                           style: TextStyle(color: Colors.white54))),
                   TextButton(
-                      onPressed: () => Navigator.pushNamed(context, '/register'),
+                      onPressed: () => Navigator.push(context,
+                          MaterialPageRoute(builder: (_) => const RegisterScreen())),
                       child: const Text('Register',
                           style: TextStyle(color: Color(0xFFE63946)))),
                 ],
