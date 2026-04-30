@@ -92,8 +92,12 @@ class _BrowseTabState extends State<BrowseTab> {
               itemBuilder: (context, index) {
                 final make = popularMakes[index]['make']!;
                 return GestureDetector(
-                  onTap: () => Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => SearchScreen(initialMake: make))),
+                  onTap: () {
+                    final homeState = context.findAncestorStateOfType<_HomeScreenState>();
+                    if (homeState != null) {
+                      homeState.setState(() => homeState._currentIndex = 1);
+                    }
+                  },
                   child: Container(
                     decoration: BoxDecoration(
                       color: const Color(0xFF1A1A1A),
